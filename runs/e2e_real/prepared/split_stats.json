@@ -1,0 +1,22 @@
+{
+  "total_items": 100,
+  "total_questions": 100,
+  "train_questions": 80,
+  "test_questions": 20,
+  "train_items": 80,
+  "test_items": 20,
+  "train_ratio": 0.8,
+  "seed": 42,
+  "train_file": "/app/runs/e2e_real/prepared/arena_train.jsonl",
+  "test_file": "/app/runs/e2e_real/prepared/arena_test.jsonl",
+  "train_winners": {
+    "model_a": 32,
+    "model_b": 41,
+    "tie": 7
+  },
+  "test_winners": {
+    "model_a": 11,
+    "model_b": 6,
+    "tie": 3
+  }
+}

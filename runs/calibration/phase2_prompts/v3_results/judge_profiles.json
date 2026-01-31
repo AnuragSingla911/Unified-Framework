@@ -1,0 +1,24 @@
+[
+  {
+    "judge_id": "claude-3.5-haiku",
+    "accuracy": 0.54,
+    "position_bias": 0.0,
+    "verbosity_bias": -0.06502900609972208,
+    "self_preference": 0.0,
+    "mean_score": 4.652857142857143,
+    "std_score": 0.548562127897347,
+    "abstention_rate": 0.0,
+    "passed_calibration": true
+  },
+  {
+    "judge_id": "gpt-4o-mini",
+    "accuracy": 0.57,
+    "position_bias": 0.0,
+    "verbosity_bias": 0.10730153920861621,
+    "self_preference": 0.0,
+    "mean_score": 4.811428571428571,
+    "std_score": 0.6404335266370869,
+    "abstention_rate": 0.0,
+    "passed_calibration": true
+  }
+]

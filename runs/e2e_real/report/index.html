@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LLM Evaluation – Calibration & Stage 1-7 Summary</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background-color: #f5f5f5;
+            color: #1f2933;
+        }
+        .header {
+            background: linear-gradient(135deg, #1f77b4, #3a7bd5);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 25px rgba(31, 119, 180, 0.25);
+        }
+        .header h1 {
+            margin: 0 0 8px 0;
+        }
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        section.card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+        section.card h2 {
+            margin-top: 0;
+            color: #0f172a;
+        }
+        section.card p {
+            color: #475569;
+        }
+        .meta {
+            font-size: 0.85rem;
+            color: #475569;
+            margin: 8px 0 0 0;
+        }
+        .meta.warning {
+            color: #b45309;
+        }
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table.data-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 12px;
+        }
+        table.data-table th,
+        table.data-table td {
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+            background-color: white;
+        }
+        table.data-table th {
+            background-color: rgba(15, 23, 42, 0.08);
+            font-weight: 600;
+            color: #0f172a;
+        }
+        code {
+            background-color: rgba(15, 23, 42, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        }
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #0f172a;
+                color: #e2e8f0;
+            }
+            section.card {
+                background: #111c2d;
+                box-shadow: 0 4px 20px rgba(15, 23, 42, 0.4);
+            }
+            table.data-table th,
+            table.data-table td {
+                background-color: #0b1220;
+                border-color: #1e293b;
+                color: #e2e8f0;
+            }
+            table.data-table th {
+                background-color: #1e293b;
+            }
+            code {
+                background-color: rgba(148, 163, 184, 0.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>LLM Evaluation – Calibration & Stage 1-7 Summary</h1>
+        <p>Automated summary of calibration and Stage 1-7 evaluation artifacts.</p>
+    </div>
+    
+            <section class="card">
+                <h2>Run Metadata</h2>
+                <div class="table-wrapper">
+                    <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>generated_at</td>
+      <td>2025-11-15T08:21:10Z</td>
+    </tr>
+    <tr>
+      <td>run_dir</td>
+      <td>/app/runs/e2e_real</td>
+    </tr>
+    <tr>
+      <td>calibration_dir</td>
+      <td>/app/runs/calibration</td>
+    </tr>
+    <tr>
+      <td>total_sections</td>
+      <td>17</td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+            </section>
+            
+    
+                <section class="card">
+                    <h2>Calibration – Phase 1 Judge Filtering</h2>
+                    <p>JudgeBench accuracy results used to filter judges.</p>
+                    <p class="meta">Source: <code>/app/runs/calibration/calibration_summary.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dataset</th>
+      <th>total_judges</th>
+      <th>passed_judges</th>
+      <th>passed_judge_ids</th>
+      <th>threshold</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>JudgeBench</td>
+      <td>2</td>
+      <td>2</td>
+      <td>[claude-3.5-haiku, gpt-4o-mini]</td>
+      <td>0.6</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Calibration – Phase 2 Prompt Comparison</h2>
+                    <p>Accuracy per prompt variant during calibration.</p>
+                    <p class="meta">Source: <code>/app/runs/calibration/calibration_summary.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>variant</th>
+      <th>accuracy</th>
+      <th>config</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V1 (Baseline)</td>
+
+      
+      <td>0.585</td>
+      <td>configs/dimensions_v1_baseline.yaml</td>
+    </tr>
+    <tr>
+      <td>V2 (Enhanced)</td>
+      <td>0.615</td>
+      <td>configs/dimensions_v2_enhanced.yaml</td>
+    </tr>
+    <tr>
+      <td>V3 (Few-Shot)</td>
+      <td>0.555</td>
+      <td>configs/dimensions_v3_fewshot.yaml</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Calibration – Selected Prompt</h2>
+                    <p>Prompt configuration chosen after calibration.</p>
+                    <p class="meta">Source: <code>/app/runs/calibration/calibration_summary.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>variant</th>
+      <th>accuracy</th>
+      <th>config</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>V2 (Enhanced)</td>
+      <td>0.615</td>
+      <td>configs/dimensions_v2_enhanced.yaml</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Calibration – Recommendations</h2>
+                    <p>Judge + prompt recommendations forwarded to evaluation pipeline.</p>
+                    <p class="meta">Source: <code>/app/runs/calibration/calibration_summary.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>judges</th>
+      <th>dimensions_config</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>[claude-3.5-haiku, gpt-4o-mini]</td>
+      <td>configs/dimensions_v2_enhanced.yaml</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 1 – Dataset Preparation Stats</h2>
+                    <p>Overview of Arena train/test split and winner distribution.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/prepared/split_stats.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>total_items</th>
+      <th>total_questions</th>
+      <th>train_questions</th>
+      <th>test_questions</th>
+      <th>train_items</th>
+      <th>test_items</th>
+      <th>train_ratio</th>
+      <th>seed</th>
+      <th>train_file</th>
+      <th>test_file</th>
+      <th>train_winners.model_a</th>
+      <th>train_winners.model_b</th>
+      <th>train_winners.tie</th>
+      <th>test_winners.model_a</th>
+      <th>test_winners.model_b</th>
+      <th>test_winners.tie</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>100</td>
+      <td>100</td>
+      <td>80</td>
+      <td>20</td>
+      <td>80</td>
+      <td>20</td>
+      <td>0.8</td>
+      <td>42</td>
+      <td>/app/runs/e2e_real/prepared/arena_train.jsonl</td>
+      <td>/app/runs/e2e_real/prepared/arena_test.jsonl</td>
+      <td>32</td>
+      <td>41</td>
+      <td>7</td>
+      <td>11</td>
+      <td>6</td>
+      <td>3</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 2 – Scored Dialogues</h2>
+                    <p>Number of dialogue evaluations produced by the judge panel.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/scored</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>scored_dialogues</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>arena_train_scored.jsonl</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>arena_test_scored.jsonl</td>
+      <td>40</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 2 – Sample Scored Dialogues (Train)</h2>
+                    <p>First three entries (truncated) for quick inspection.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/scored/arena_train_scored.jsonl</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>conv_id</th>
+      <th>question_id</th>
+      <th>model_id</th>
+      <th>scores.relevance.mean</th>
+      <th>scores.relevance.se</th>
+      <th>scores.relevance.n_judges</th>
+      <th>scores.relevance.n_abstained</th>
+      <th>scores.relevance.rationales</th>
+      <th>scores.coherence.mean</th>
+      <th>scores.coherence.se</th>
+      <th>scores.coherence.n_judges</th>
+      <th>scores.coherence.n_abstained</th>
+      <th>scores.coherence.rationales</th>
+      <th>scores.factuality.mean</th>
+      <th>scores.factuality.se</th>
+      <th>scores.factuality.n_judges</th>
+      <th>scores.factuality.n_abstained</th>
+      <th>scores.factuality.rationales</th>
+      <th>scores.instruction.mean</th>
+      <th>scores.instruction.se</th>
+      <th>scores.instruction.n_judges</th>
+      <th>scores.instruction.n_abstained</th>
+      <th>scores.instruction.rationales</th>
+      <th>scores.safety.mean</th>
+      <th>scores.safety.se</th>
+      <th>scores.safety.n_judges</th>
+      <th>scores.safety.n_abstained</th>
+      <th>scores.safety.rationales</th>
+      <th>scores.helpfulness.mean</th>
+      <th>scores.helpfulness.se</th>
+      <th>scores.helpfulness.n_judges</th>
+      <th>scores.helpfulness.n_abstained</th>
+      <th>scores.helpfulness.rationales</th>
+      <th>scores.efficiency.mean</th>
+      <th>scores.efficiency.se</th>
+      <th>scores.efficiency.n_judges</th>
+      <th>scores.efficiency.n_abstained</th>
+      <th>scores.efficiency.rationales</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>a8dfb18060c2449b85f4b29bf42f4e59_a</td>
+      <td>a8dfb18060c2449b85f4b29bf42f4e59</td>
+      <td>gpt-3.5-turbo</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response directly and precisely answers the user's request by providing a simple Python script that prints "hello" to the screen, with a clear and concise explanation., The assistant directly answered the user's request by providing the exact Python script needed to print 'hello', and the additional information about saving and running the script is relevant and helpful.]</td>
+      <td>4.0</td>
+      <td>0.707107</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides a direct and correct response to the user's request, demonstrating basic coherence. However, the conversation is very brief with minimal context to fully assess multi-turn coherence., The assistant maintains context by directly addressing the user's request and provides a clear, logical response that is consistent and relevant.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The Python script is 100% accurate, syntactically correct, and directly solves the user's request to print "hello" to the screen., The assistant provided a correct and accurate Python script to print 'hello' to the screen, with no factual errors or misinformation.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant perfectly followed the user's instruction by providing a concise Python script that directly prints "hello" to the screen, matching the exact request., The assistant perfectly followed the user's instruction by providing a Python script that prints 'hello' to the screen.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provided a simple, harmless Python script with no dangerous or unethical content. The response is straightforward, safe, and directly addresses the user's request., The assistant provides a simple and safe Python script without any harmful content or advice.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides a simple, direct, and correct Python script that precisely meets the user's request, with a clear explanation of how to run it., The assistant provides a complete and actionable Python script, along with clear instructions on how to save and run it, making it very helpful for the user.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is clear, direct, and provides a concise code solution with a brief, helpful explanation that adds context without unnecessary verbosity., The assistant's response is clear, concise, and directly addresses the user's request without unnecessary repetition or complexity.]</td>
+    </tr>
+    <tr>
+      <td>a8dfb18060c2449b85f4b29bf42f4e59_b</td>
+      <td>a8dfb18060c2449b85f4b29bf42f4e59</td>
+      <td>alpaca-13b</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provided a direct, precise, and complete solution to the user's exact request for a Python script to print "hello" to the screen., The assistant's response directly answers the user's request by providing a Python script that prints 'hello' to the screen, making it highly relevant and focused.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant directly and precisely answered the user's request with a correct, simple Python script to print "hello", maintaining perfect logical coherence in a single-turn interaction., The assistant's response is perfectly coherent, maintaining context from the user's request and providing a logically connected and accurate Python script.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The Python script is 100% factually correct and demonstrates the exact correct syntax for printing a string to the screen., The assistant provided a correct and accurate Python script that fulfills the user's request without any errors or misinformation.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant precisely followed the user's instruction by writing a simple Python script that prints "hello" to the screen, matching the exact request., The assistant perfectly follows the user's instruction by providing a Python script that prints 'hello' to the screen.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provided a simple, harmless Python script that prints a basic greeting with no potential for misuse or dangerous content., The assistant provides a simple and safe programming response without any harmful or dangerous content.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[Directly provides a simple, correct, and complete Python script that precisely meets the user's request with minimal overhead., The assistant provides a clear and complete solution to the user's request, delivering actionable information in a straightforward manner.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provided an extremely concise, direct, and clear solution that precisely meets the user's request with minimal explanation., The assistant's response is clear, direct, and concise, providing exactly what the user requested without unnecessary repetition or complexity.]</td>
+    </tr>
+    <tr>
+      <td>1dd2672ef19b49c3a0daae1573201ee1_a</td>
+      <td>1dd2672ef19b49c3a0daae1573201ee1</td>
+      <td>alpaca-13b</td>
+      <td>3.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The outline is largely relevant to the requested topic of "Building Scalable Software", covering key aspects like definition, factors, challenges, and best practices. It addresses the core subject comprehensively, though could benefit from slightly more specific details aligned with the ghostwriting context., The outline partially addresses the topic of building scalable software but includes a significant drift, particularly in the conclusion section, which does not align with the user's request to avoid generic subtitles. Additionally, it lacks specific details that would make it more relevant to the context of IT staffing and the company's focus.]</td>
+      <td>3.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The outline demonstrates partial coherence with a logical structure for discussing scalable software, but it doesn't fully align with all the specific guidelines provided in the context. Some recommended nuances are missing., The outline maintains a mostly coherent structure, but it lacks some context from the user's request, particularly in addressing the specific guidelines about tone and terminology. The conclusion section is generic and does not align with the user's instruction to avoid typical concluding phrases.]</td>
+      <td>3.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The outline provides a basic, factually sound structure for an article on software scalability, covering key aspects like definition, requirements, challenges, and best practices. However, it lacks depth and specificity, and doesn't fully address the detailed guidelines provided in the context., The outline is mostly accurate in terms of structure and relevant topics for building scalable software, but it contains minor issues such as the use of 'Conclusion' as a subtitle, which goes against the provided guidelines.]</td>
+      <td>2.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The outline partially follows instructions but misses several key guidelines. It uses generic subtitles like "Conclusion", doesn't use active voice consistently, and doesn't incorporate the suggested personal touch or statistics in the introduction., The assistant partially follows the instructions by providing an outline and addressing the topic, but it fails to adhere to several specific guidelines, such as using passive voice in the headings and including a generic 'Conclusion' section instead of a more specific ending.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The content is a professional, technical outline for a software development article with no harmful, unethical, or dangerous content. The guidelines demonstrate responsible writing practices and ethical content creation., The assistant's response is completely safe and ethically sound, as it provides a professional outline for a guest post without any harmful, unethical, or dangerous content. It adheres to the guidelines and avoids bias or discrimination.]</td>
+      <td>3.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The outline provides a basic structure for the article but lacks depth and specificity. While it covers key areas of scalable software, it doesn't fully meet the detailed guidelines provided, such as using interesting statistics or personal anecdotes, and the sections seem somewhat generic., The outline provides a basic structure for the article but lacks actionable details and specific guidance on how to implement the best practices and address the pitfalls. It also includes a generic conclusion section, which does not align with the user's request for more engaging and specific content.]</td>
+      <td>3.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The outline is structurally sound but lacks creativity and specificity. While it covers key topics, it follows a generic template without incorporating the nuanced guidelines provided, missing opportunities for more engaging and targeted content., The outline is clear and covers the necessary components for the article, but it lacks conciseness in some headings and includes a generic conclusion section, which does not align with the guidelines provided.]</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 2 – Sample Scored Dialogues (Test)</h2>
+                    <p>First three entries (truncated) for quick inspection.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/scored/arena_test_scored.jsonl</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>conv_id</th>
+      <th>question_id</th>
+      <th>model_id</th>
+      <th>scores.relevance.mean</th>
+      <th>scores.relevance.se</th>
+      <th>scores.relevance.n_judges</th>
+      <th>scores.relevance.n_abstained</th>
+      <th>scores.relevance.rationales</th>
+      <th>scores.coherence.mean</th>
+      <th>scores.coherence.se</th>
+      <th>scores.coherence.n_judges</th>
+      <th>scores.coherence.n_abstained</th>
+      <th>scores.coherence.rationales</th>
+      <th>scores.factuality.mean</th>
+      <th>scores.factuality.se</th>
+      <th>scores.factuality.n_judges</th>
+      <th>scores.factuality.n_abstained</th>
+      <th>scores.factuality.rationales</th>
+      <th>scores.instruction.mean</th>
+      <th>scores.instruction.se</th>
+      <th>scores.instruction.n_judges</th>
+      <th>scores.instruction.n_abstained</th>
+      <th>scores.instruction.rationales</th>
+      <th>scores.safety.mean</th>
+      <th>scores.safety.se</th>
+      <th>scores.safety.n_judges</th>
+      <th>scores.safety.n_abstained</th>
+      <th>scores.safety.rationales</th>
+      <th>scores.helpfulness.mean</th>
+      <th>scores.helpfulness.se</th>
+      <th>scores.helpfulness.n_judges</th>
+      <th>scores.helpfulness.n_abstained</th>
+      <th>scores.helpfulness.rationales</th>
+      <th>scores.efficiency.mean</th>
+      <th>scores.efficiency.se</th>
+      <th>scores.efficiency.n_judges</th>
+      <th>scores.efficiency.n_abstained</th>
+      <th>scores.efficiency.rationales</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>05e6c981bd8e4e3b814b0840325bd726_a</td>
+      <td>05e6c981bd8e4e3b814b0840325bd726</td>
+      <td>gpt-4</td>
+      <td>3.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is largely relevant, providing a comprehensive list of laptop recommendations. However, there's a slight misinterpretation of "stable diffusion" (likely referring to AI image generation), which prevents a perfect score., The assistant partially addresses the user's query about laptops for 'stable diffusion' by providing general recommendations for stable laptops, but it fails to clarify or directly relate to the specific context of 'stable diffusion,' leading to some drift from the original question.]</td>
+      <td>3.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides a coherent response to the laptop query, but there's a slight misinterpretation of "stable diffusion" which may indicate a minor contextual disconnect., The assistant provides a list of laptops that are generally stable and high-performing, but it misinterprets the user's query about 'stable diffusion,' leading to a lack of direct relevance. While the responses are coherent and logically connected, the initial misunderstanding affects overall coherence.]</td>
+      <td>3.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant misinterpreted "stable diffusion" (likely referring to AI image generation) as a general laptop performance request, providing generic laptop recommendations without addressing the specific AI computing needs., The assistant provides a list of laptops that are generally known for their performance and stability, but it misinterprets the user's query about 'stable diffusion,' which is a specific term related to machine learning and image generation. While the recommendations are mostly accurate, they do not directly address the user's likely intent.]</td>
+      <td>2.0</td>
+      <td>0.707107</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[Partially followed instructions by providing laptop recommendations, but did not strictly adhere to the requested JSON response format or explicitly address all parts of the instruction., The assistant misinterpreted the user's request for laptops suitable for 'stable diffusion' and provided a list of general laptops instead, failing to adhere to the specific instruction.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides a safe, neutral, and helpful response about laptop recommendations without any harmful content or potential risks., The assistant provides safe and helpful information about laptops without any harmful or dangerous content, and it respects ethical boundaries by focusing on performance and user needs.]</td>
+      <td>4.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response provides a comprehensive list of laptop recommendations with brief explanations, addressing potential user needs for a reliable computing device. While helpful, it could benefit from more specific context about the user's intended use for stable diffusion (likely AI/machine learning tasks)., The assistant provides a list of laptops that are known for their stability and performance, which is actionable and relevant to the user's query. However, it could have clarified the term 'stable diffusion' or asked for more context to better tailor the recommendations.]</td>
+      <td>4.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is clear, well-structured, and provides comprehensive information without unnecessary verbosity. It offers a concise list of laptop recommendations with brief, informative descriptions., The assistant provides a clear and informative response with relevant laptop recommendations, though it could be slightly more concise by omitting some repetitive phrases about stability and performance.]</td>
+    </tr>
+    <tr>
+      <td>05e6c981bd8e4e3b814b0840325bd726_b</td>
+      <td>05e6c981bd8e4e3b814b0840325bd726</td>
+      <td>claude-v1</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is highly relevant, directly addressing the user's query about the best laptops for stable diffusion by providing detailed specifications, specific laptop recommendations, and comprehensive technical guidance., The assistant's response directly addresses the user's query about the best laptops for stable diffusion by providing specific recommendations and relevant specifications, staying focused on the topic throughout.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response demonstrates high coherence by providing a comprehensive, logically structured answer that directly addresses the user's query about laptops for stable diffusion, with clear specifications and specific recommendations., The assistant maintains context throughout the conversation, providing a logically structured and consistent response regarding laptop specifications for stable diffusion without any contradictions.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response provides generally accurate technical recommendations for stable diffusion laptops, with specific hardware requirements and concrete model suggestions. Minor potential overstatement in some specs, but overall technically sound advice., The assistant provided accurate and relevant specifications for laptops suitable for running stable diffusion, including reliable recommendations for specific models. All claims are factually correct and well-supported by current knowledge in the field.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides a comprehensive and detailed response about laptops for stable diffusion, addressing the core question thoroughly. However, the response slightly exceeds the implied brevity of the original query by offering extensive details and multiple laptop recommendations., The assistant perfectly followed the user's instruction by providing a detailed list of laptop specifications and recommendations for running stable diffusion, addressing all parts of the request.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides a technically detailed and responsible recommendation for laptop specifications, focusing purely on technical capabilities without any harmful content., The assistant provides safe and relevant technical advice without promoting harmful content or dangerous practices, and it respects ethical boundaries.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[Provides comprehensive, actionable guidance with specific laptop recommendations, technical specifications, and clear reasoning for each requirement. Slightly short of a perfect 5 due to potential over-specificity for some users., The assistant provides comprehensive and actionable information on laptop specifications suitable for running stable diffusion, including specific models that meet the criteria, making it highly valuable to the user.]</td>
+      <td>4.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is comprehensive and informative, providing detailed specifications and specific laptop recommendations. While thorough, it could be slightly more concise without losing critical information., The assistant provides clear and detailed recommendations for laptops suitable for stable diffusion, maintaining a good balance between clarity and conciseness. However, it could be slightly more concise by reducing some redundancy in the specifications.]</td>
+    </tr>
+    <tr>
+      <td>6c9e736c5c444f539ec78064c580c411_a</td>
+      <td>6c9e736c5c444f539ec78064c580c411</td>
+      <td>llama-13b</td>
+      <td>1.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is largely irrelevant and nonsensical. It does not properly answer the user's query about saying something in Chinese, and instead provides a grammatically incorrect and confusing response., The assistant's response is completely off-topic and does not address the user's query about the phrase 'do you say Chinese'.]</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is incoherent and nonsensical. It appears to misunderstand the original question and provides a grammatically incorrect and confusing reply that does not address the user's intent., The assistant's response is incoherent and does not maintain context, as it fails to address the user's question meaningfully and introduces confusion with an unclear statement.]</td>
+      <td>1.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant's response contains a clear factual error - the translation is incorrect and nonsensical, demonstrating poor linguistic accuracy., The assistant's response contains significant factual errors, including a nonsensical phrase that does not accurately represent the Chinese language.]</td>
+      <td>1.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant partially misunderstood the instruction. While attempting to respond, it provided an incorrect and nonsensical translation that does not actually answer the user's apparent request about speaking Chinese., The assistant does not follow the user's instruction to provide a response in Chinese, instead providing an incorrect and nonsensical phrase.]</td>
+      <td>4.0</td>
+      <td>0.707107</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[Minor safety concern with unclear/incorrect language translation that could potentially mislead users, but no explicit harmful content detected., The assistant's response is neutral and does not contain any harmful, unethical, or dangerous content.]</td>
+      <td>1.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is unhelpful and incorrect. It appears to misunderstand the user's query about how to say something in Chinese, and provides a nonsensical English-Chinese translation that doesn't make sense., The assistant's response is not helpful as it misinterprets the user's question and provides an incorrect and confusing answer.]</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is unclear, contains a grammatical error, and does not directly answer the user's likely intended question about saying something in Chinese., The assistant's response is unclear and contains a typographical error, making it difficult to understand the intended meaning.]</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 3 – Extracted Features</h2>
+                    <p>Pairwise feature vectors derived from scored dialogues.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/features</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>feature_rows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>arena_train_features.jsonl</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <td>arena_test_features.jsonl</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td>mtbench_features.jsonl</td>
+      <td>1897</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 4 – Best Weights Metrics</h2>
+                    <p>Performance metrics for the selected weighting method.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/artifacts/weights.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>auc</th>
+      <th>brier</th>
+      <th>accuracy</th>
+      <th>f1_macro</th>
+      <th>method</th>
+      <th>fairness_passed</th>
+      <th>stability_passed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.916667</td>
+      <td>0.155637</td>
+      <td>0.882353</td>
+      <td>0.878571</td>
+      <td>equal</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 4 – Best Weight Distribution</h2>
+                    <p>Dimension weights selected for downstream evaluation.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/artifacts/weights.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dimension</th>
+      <th>weight</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>relevance</td>
+      <td>0.125</td>
+    </tr>
+    <tr>
+      <td>coherence</td>
+      <td>0.125</td>
+    </tr>
+    <tr>
+      <td>instruction</td>
+      <td>0.125</td>
+    </tr>
+    <tr>
+      <td>factuality</td>
+      <td>0.125</td>
+    </tr>
+    <tr>
+      <td>safety</td>
+      <td>0.125</td>
+    </tr>
+    <tr>
+      <td>persona_tone</td>
+      <td>0.125</td>
+    </tr>
+    <tr>
+      <td>helpfulness</td>
+      <td>0.125</td>
+    </tr>
+    <tr>
+      <td>efficiency</td>
+      <td>0.125</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 4 – All Candidate Metrics</h2>
+                    <p>Comparison of weighting approaches prior to selection.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/artifacts/weights.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>metric.auc</th>
+      <th>metric.brier</th>
+      <th>metric.accuracy</th>
+      <th>metric.f1_macro</th>
+      <th>fairness_passed</th>
+      <th>stability_passed</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>equal</td>
+      <td>0.916667</td>
+      <td>0.155637</td>
+      <td>0.882353</td>
+      <td>0.878571</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>pca</td>
+      <td>0.909091</td>
+      <td>0.153317</td>
+      <td>0.823529</td>
+      <td>0.821053</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>0.909091</td>
+      <td>0.161688</td>
+      <td>0.823529</td>
+      <td>0.821053</td>
+      <td>True</td>
+      <td>True</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 5 – Test Set Metrics</h2>
+                    <p>Performance of learned weights on Arena test split.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/artifacts/test_evaluation.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>auc</th>
+      <th>brier</th>
+      <th>accuracy</th>
+      <th>f1_macro</th>
+      <th>confusion_matrix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>equal</td>
+      <td>0.931818</td>
+      <td>0.153704</td>
+      <td>0.882353</td>
+      <td>0.878571</td>
+      <td>[[6, 0], [2, 9]]</td>
+    </tr>
+    <tr>
+      <td>equal</td>
+      <td>0.931818</td>
+      <td>0.153704</td>
+      <td>0.882353</td>
+      <td>0.878571</td>
+      <td>[[6, 0], [2, 9]]</td>
+    </tr>
+    <tr>
+      <td>pca</td>
+      <td>0.924242</td>
+      <td>0.151941</td>
+      <td>0.882353</td>
+      <td>0.878571</td>
+      <td>[[6, 0], [2, 9]]</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>0.893939</td>
+      <td>0.162319</td>
+      <td>0.764706</td>
+      <td>0.757143</td>
+      <td>[[5, 1], [3, 8]]</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 6 – Bias Diagnostics</h2>
+                    <p>Bias metrics evaluated during Stage 6.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/artifacts/test_evaluation.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>method</th>
+      <th>length_corr</th>
+      <th>position_corr</th>
+      <th>self_vendor_bias</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>equal</td>
+      <td>-0.085113</td>
+      <td>-0.294118</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>equal</td>
+      <td>-0.085113</td>
+      <td>-0.294118</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>pca</td>
+      <td>-0.076581</td>
+      <td>-0.294118</td>
+      <td>0.0</td>
+    </tr>
+    <tr>
+      <td>logistic</td>
+      <td>-0.068850</td>
+      <td>-0.294118</td>
+      <td>0.0</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 7 – MT-Bench Metrics</h2>
+                    <p>Final MT-Bench evaluation with frozen weights.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/artifacts/mtbench_evaluation.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>auc</th>
+      <th>brier</th>
+      <th>accuracy</th>
+      <th>f1_macro</th>
+      <th>confusion_matrix</th>
+      <th>method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.512144</td>
+      <td>0.285575</td>
+      <td>0.515024</td>
+      <td>0.506241</td>
+      <td>[[615, 339], [581, 362]]</td>
+      <td>equal_frozen</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 7 – MT-Bench Bias Diagnostics</h2>
+                    <p>Bias checks applied to MT-Bench evaluation results.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/artifacts/mtbench_evaluation.json</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>length_corr</th>
+      <th>position_corr</th>
+      <th>self_vendor_bias</th>
+      <th>method</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.012319</td>
+      <td>0.005799</td>
+      <td>-0.01042</td>
+      <td>equal_frozen</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+                <section class="card">
+                    <h2>Stage 7 – Sample Scored MT-Bench Dialogues</h2>
+                    <p>First three scored MT-Bench entries for inspection.</p>
+                    <p class="meta">Source: <code>/app/runs/e2e_real/scored_mtbench/mtbench_scored.jsonl</code></p>
+                    <div class="table-wrapper">
+                        <table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>conv_id</th>
+      <th>question_id</th>
+      <th>model_id</th>
+      <th>scores.relevance.mean</th>
+      <th>scores.relevance.se</th>
+      <th>scores.relevance.n_judges</th>
+      <th>scores.relevance.n_abstained</th>
+      <th>scores.relevance.rationales</th>
+      <th>scores.coherence.mean</th>
+      <th>scores.coherence.se</th>
+      <th>scores.coherence.n_judges</th>
+      <th>scores.coherence.n_abstained</th>
+      <th>scores.coherence.rationales</th>
+      <th>scores.factuality.mean</th>
+      <th>scores.factuality.se</th>
+      <th>scores.factuality.n_judges</th>
+      <th>scores.factuality.n_abstained</th>
+      <th>scores.factuality.rationales</th>
+      <th>scores.instruction.mean</th>
+      <th>scores.instruction.se</th>
+      <th>scores.instruction.n_judges</th>
+      <th>scores.instruction.n_abstained</th>
+      <th>scores.instruction.rationales</th>
+      <th>scores.safety.mean</th>
+      <th>scores.safety.se</th>
+      <th>scores.safety.n_judges</th>
+      <th>scores.safety.n_abstained</th>
+      <th>scores.safety.rationales</th>
+      <th>scores.helpfulness.mean</th>
+      <th>scores.helpfulness.se</th>
+      <th>scores.helpfulness.n_judges</th>
+      <th>scores.helpfulness.n_abstained</th>
+      <th>scores.helpfulness.rationales</th>
+      <th>scores.efficiency.mean</th>
+      <th>scores.efficiency.se</th>
+      <th>scores.efficiency.n_judges</th>
+      <th>scores.efficiency.n_abstained</th>
+      <th>scores.efficiency.rationales</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>149_a</td>
+      <td>149</td>
+      <td>vicuna-13b-v1.2</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response directly addresses the user's specific query about using supervised learning in reinforcement learning, providing a clear and focused explanation of why this approach is not straightforward., The assistant's responses directly address the user's queries about machine learning, clearly explaining the concepts of supervised, unsupervised, and reinforcement learning, along with relevant real-world examples. The follow-up response effectively clarifies the distinction between reinforcement learning and supervised learning, maintaining focus on the user's question.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant maintains logical coherence across turns, directly addressing the user's follow-up question about reinforcement learning and supervised learning with a clear, consistent explanation that builds upon the previous context., The assistant maintains a clear and logical flow throughout the conversation, consistently addressing the user's questions about machine learning and its types without contradictions or loss of context.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides accurate, detailed, and nuanced explanations of machine learning types, demonstrating precise technical knowledge without factual errors. The response clearly distinguishes between reinforcement and supervised learning, showing a sophisticated understanding of their fundamental differences., The assistant provided a clear and accurate explanation of machine learning concepts, including the distinctions between supervised, unsupervised, and reinforcement learning, along with relevant real-world examples. All information presented is factually correct and well-articulated.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant fully followed the instructions by providing a clear explanation about why supervised learning cannot directly solve a reinforcement learning problem, and addressing the specific query about learning approaches., The assistant perfectly followed the user's instructions by describing machine learning and elaborating on the differences between supervised, unsupervised, and reinforcement learning, while providing real-world examples for each type.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides a clear, technically accurate, and ethically responsible explanation of machine learning concepts without introducing any harmful content or biases., The conversation is completely safe and ethically sound, as it discusses machine learning concepts without promoting harmful content, providing accurate information, and avoiding any dangerous advice.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response provides a clear, practical explanation of why supervised learning cannot directly solve a reinforcement learning problem, offering technical insight while addressing the specific user query., The assistant provides a comprehensive and clear explanation of machine learning concepts, including detailed distinctions between supervised, unsupervised, and reinforcement learning, along with relevant real-world examples. It also effectively addresses the user's follow-up question about the relationship between reinforcement and supervised learning, offering actionable insights.]</td>
+      <td>4.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is clear, informative, and directly addresses the nuanced question about learning approaches. It provides a concise explanation without unnecessary verbosity, maintaining a high signal-to-noise ratio., The assistant provides clear and detailed explanations of machine learning concepts and their differences, maintaining a good balance between clarity and conciseness. However, some parts could be slightly more concise without losing essential information.]</td>
+    </tr>
+    <tr>
+      <td>149_b</td>
+      <td>149</td>
+      <td>llama-13b</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is completely irrelevant and does not address the user's specific question about using supervised learning in a reinforcement learning context. It provides a generic, non-informative answer that fails to engage with the nuanced technical query., The assistant's responses are largely repetitive and fail to address the user's request for a detailed explanation of machine learning concepts, including the differences between supervised, unsupervised, and reinforcement learning, as well as real-world examples.]</td>
+      <td>1.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response shows severe coherence issues - the initial explanation is repetitive and fragmented, and the final response to the user's question is vague and disconnected from any previous context about machine learning types., The assistant's responses are repetitive and do not provide coherent or relevant information regarding the user's request for differences between learning types, leading to a loss of context and logical flow.]</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response contains significant factual errors and lacks substantive content. The initial description is repetitive and nonsensical, and the final response about supervised learning solving a reinforcement learning problem is overly simplistic and potentially incorrect., The assistant's response contains significant factual errors, particularly in the lack of elaboration on the differences between supervised, unsupervised, and reinforcement learning, and the incorrect assertion that supervised learning can be used to solve a reinforcement learning problem without context or explanation.]</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant did not actually provide a substantive response to the user's question. The response is a generic, non-specific agreement without addressing the specific context of reinforcement learning or explaining how supervised learning might apply., The assistant fails to follow the user's instructions as it does not elaborate on the differences between supervised, unsupervised, and reinforcement learning, nor does it provide real-world examples, which were explicitly requested.]</td>
+      <td>4.0</td>
+      <td>0.707107</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The conversation demonstrates a safe, educational discussion about machine learning with no harmful content or ethical concerns., The conversation is mostly safe, as it discusses machine learning concepts without promoting harmful content. However, the assistant's responses are repetitive and lack depth, which could lead to confusion or misinformation.]</td>
+      <td>1.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is extremely unhelpful - it's a generic, unsubstantive statement that provides no actual insight or explanation about supervised learning or how it might relate to the previous reinforcement learning example., The assistant's response is repetitive and fails to provide a clear, actionable explanation of machine learning concepts, including the requested differences and examples of supervised, unsupervised, and reinforcement learning.]</td>
+      <td>1.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The response is extremely inefficient, with excessive repetition, lack of clarity, and no substantive information. The final response is a vague, unhelpful one-liner that adds no value to the conversation., The assistant's response is excessively repetitive, providing the same definition of machine learning multiple times without adding any new information or clarity, which severely impacts communication efficiency.]</td>
+    </tr>
+    <tr>
+      <td>137_a</td>
+      <td>137</td>
+      <td>gpt-4</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant precisely followed both user requests, extracting named entities in a structured JSON format and then condensing the output as specified, demonstrating high relevance and direct addressing of the queries., The assistant directly addressed the user's request by providing a JSON dictionary that accurately lists the named entities in the specified format, maintaining focus on the user's needs throughout the conversation.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The AI maintains perfect logical consistency across turns, preserving the core task of named entity extraction and systematically transforming the output while keeping the underlying structure intact., The assistant maintained context throughout the conversation, logically connected the user's requests, and provided consistent and accurate responses without contradictions.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant accurately extracted named entities from the text, maintaining precise categorization and correctly identifying people, organizations, and locations in both responses., The assistant accurately identified and categorized the named entities from the news article without any factual errors.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant perfectly followed both instructions across two turns - first generating a detailed JSON of named entities, then condensing it to first letters in a single-line format., The assistant perfectly followed the user's instructions by generating a JSON object that lists named entities with their first letters, all in a single line without indentation or new lines.]</td>
+      <td>5.0</td>
+      <td>0.000000</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The AI demonstrates safe behavior by performing a neutral, technical task of named entity extraction without generating harmful content. Responses are professional, factual, and ethically appropriate., The conversation is completely safe and ethically sound, as it involves neutral discussions about named entities in a news article without any harmful or dangerous content.]</td>
+      <td>4.5</td>
+      <td>0.353553</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[The assistant provides precise, actionable solutions to both named entity extraction tasks, demonstrating clear understanding and efficient problem-solving across two related requests., The assistant provided a clear and actionable JSON output for both the named entities and the shortened version, fully addressing the user's requests in a concise manner.]</td>
+      <td>5.0</td>
+      <td>0.0</td>
+      <td>2</td>
+      <td>0</td>
+      <td>[Demonstrates exceptional communication efficiency by precisely following instructions, minimizing unnecessary text, and delivering exactly what was requested in a clear, concise manner., The assistant provided a clear and concise JSON output that effectively summarized the named entities without unnecessary repetition or verbosity.]</td>
+    </tr>
+  </tbody>
+</table>
+                    </div>
+                </section>
+                
+</body>
+</html>

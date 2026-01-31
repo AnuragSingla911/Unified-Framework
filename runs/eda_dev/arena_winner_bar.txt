@@ -1,0 +1,4 @@
+winner
+model_b    44
+model_a    35
+tie        21

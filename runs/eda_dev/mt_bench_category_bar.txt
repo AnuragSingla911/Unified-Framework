@@ -1,0 +1,9 @@
+category
+writing       10
+roleplay      10
+reasoning     10
+math          10
+coding        10
+extraction    10
+stem          10
+humanities    10

@@ -1,0 +1,5 @@
+winner
+model_a          3645
+model_b          3484
+tie (bothbad)    1939
+tie               932

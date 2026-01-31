@@ -1,0 +1,121 @@
+{
+  "best": {
+    "method": "equal",
+    "weights": {
+      "relevance": 0.125,
+      "coherence": 0.125,
+      "instruction": 0.125,
+      "factuality": 0.125,
+      "safety": 0.125,
+      "persona_tone": 0.125,
+      "helpfulness": 0.125,
+      "efficiency": 0.125
+    },
+    "metrics": {
+      "auc": 0.9318181818181818,
+      "brier": 0.15370393332439122,
+      "accuracy": 0.8823529411764706,
+      "f1_macro": 0.8785714285714286
+    },
+    "fairness_passed": true,
+    "fairness_stats": {
+      "length_corr": 0.0,
+      "position_corr": 0.0
+    },
+    "stability_passed": true,
+    "stability_stats": {
+      "sign_flip_rate": 0.0,
+      "note": "Not applicable"
+    }
+  },
+  "all_candidates": [
+    {
+      "method": "equal",
+      "weights": {
+        "relevance": 0.125,
+        "coherence": 0.125,
+        "instruction": 0.125,
+        "factuality": 0.125,
+        "safety": 0.125,
+        "persona_tone": 0.125,
+        "helpfulness": 0.125,
+        "efficiency": 0.125
+      },
+      "metrics": {
+        "auc": 0.9318181818181818,
+        "brier": 0.15370393332439122,
+        "accuracy": 0.8823529411764706,
+        "f1_macro": 0.8785714285714286
+      },
+      "fairness_passed": true,
+      "fairness_stats": {
+        "length_corr": 0.0,
+        "position_corr": 0.0
+      },
+      "stability_passed": true,
+      "stability_stats": {
+        "sign_flip_rate": 0.0,
+        "note": "Not applicable"
+      }
+    },
+    {
+      "method": "pca",
+      "weights": {
+        "relevance": 0.1664595045053045,
+        "coherence": 0.16305019954468328,
+        "instruction": 0.1677037513075157,
+        "factuality": 0.1455480510023882,
+        "safety": 0.06521153950417653,
+        "persona_tone": 0.0,
+        "helpfulness": 0.152954419396343,
+        "efficiency": 0.13907253473958867
+      },
+      "metrics": {
+        "auc": 0.9242424242424242,
+        "brier": 0.152008140842982,
+        "accuracy": 0.8823529411764706,
+        "f1_macro": 0.8785714285714286
+      },
+      "fairness_passed": true,
+      "fairness_stats": {
+        "length_corr": 0.0,
+        "position_corr": 0.0
+      },
+      "stability_passed": true,
+      "stability_stats": {
+        "sign_flip_rate": 0.0,
+        "note": "Not applicable"
+      }
+    },
+    {
+      "method": "logistic",
+      "weights": {
+        "relevance": 0.1867635126083747,
+        "coherence": 0.12696667329330125,
+        "instruction": 0.24880784470428907,
+        "factuality": 0.06098549047228207,
+        "safety": 0.10198554650297965,
+        "persona_tone": 0.0,
+        "helpfulness": 0.17517575903065466,
+        "efficiency": 0.09931517338811852
+      },
+      "metrics": {
+        "auc": 0.9090909090909091,
+        "brier": 0.1549053156293951,
+        "accuracy": 0.8235294117647058,
+        "f1_macro": 0.8210526315789474
+      },
+      "fairness_passed": true,
+      "fairness_stats": {
+        "length_corr": 0.0,
+        "position_corr": 0.0
+      },
+      "stability_passed": true,
+      "stability_stats": {
+        "sign_flip_rate": 0.02,
+        "n_bootstrap": 100,
+        "threshold": 0.1
+      }
+    }
+  ]
+}
