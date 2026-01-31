@@ -43,7 +43,6 @@ htmlcov/
 .ruff_cache/
 
 # Data & outputs
-data/
 runs/
 *.parquet
 *.csv
