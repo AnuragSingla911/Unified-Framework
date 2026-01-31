@@ -1,0 +1,44 @@
+# Dataset configurations for the evaluation framework
+
+datasets:
+  # Calibration dataset (JudgeBench)
+  - name: judgebench
+    path: data/judgebench/*.jsonl
+    role: calibration
+    adapter: judgebench
+    params: {}
+
+  # Prompt enrichment dataset (MultiChallenge)
+  - name: multichallenge
+    path: data/multichallenge/**/*.jsonl
+    role: augmentation
+    adapter: multichallenge
+    params:
+      window:
+        unit: sub_dialogue
+        max_turns: 8
+        stride: 4
+      sample:
+        per_category: 50
+
+  # Benchmark datasets
+  - name: mt_bench
+    path: data/mt_bench/question.jsonl
+    role: benchmark
+    adapter: mt_bench
+    params: {}
+
+  - name: mt_bench_101
+    path: data/mt_bench_101/questions.jsonl
+    role: benchmark
+    adapter: mt_bench_101
+    params: {}
+
+  - name: arena
+    path: data/arena/human_preferences.jsonl
+    role: benchmark
+    adapter: arena
+    params:
+      filter:
+        drop_both_bad: true
+

@@ -1,0 +1,260 @@
+services:
+  calibration:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-calibration
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - calibration
+    command: >
+      python3 -m llm_eval calibrate-full
+      --judges-config configs/judges.yaml
+      --phase1-samples ${CALIBRATION_PHASE1_SAMPLES:-25}
+      --phase2-samples ${CALIBRATION_PHASE2_SAMPLES:-25}
+
+  e2e-stage1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage1
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    command: >
+      python3 -m llm_eval stage1-prepare
+      --sample-size ${E2E_SAMPLE_SIZE:-100}
+      --output-dir /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/prepared
+      ${E2E_BALANCED:+--balanced}
+
+  e2e-stage2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage2
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    depends_on:
+      - e2e-stage1
+    command: >
+      python3 -m llm_eval stage2-score
+      --train-file /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/prepared/arena_train.jsonl
+      --test-file /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/prepared/arena_test.jsonl
+      --judges-config ${E2E_JUDGES_CONFIG:-configs/judges.yaml}
+      --dimensions-config ${E2E_DIMENSIONS_CONFIG:-configs/dimensions_v2_enhanced.yaml}
+      --output-dir /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/scored
+      --sample-size ${E2E_SCORE_PAIRS:-20}
+
+  e2e-stage3:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage3
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    depends_on:
+      - e2e-stage2
+    command: >
+      python3 -m llm_eval stage3-extract-features
+      --train-pairwise /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/prepared/arena_train.jsonl
+      --test-pairwise /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/prepared/arena_test.jsonl
+      --train-scored /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/scored/arena_train_scored.jsonl
+      --test-scored /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/scored/arena_test_scored.jsonl
+      --output-dir /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/features
+
+  e2e-stage4:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage4
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    depends_on:
+      - e2e-stage3
+    command: >
+      python3 -m llm_eval stage4-learn-weights
+      --train-features /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/features/arena_train_features.jsonl
+      --val-features /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/features/arena_test_features.jsonl
+      --methods ${E2E_METHODS:-equal,pca,logistic}
+      --output-file /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/artifacts/weights.json
+
+  e2e-stage5:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage5
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    depends_on:
+      - e2e-stage4
+    command: >
+      python3 -m llm_eval stage5-evaluate-test
+      --test-features /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/features/arena_test_features.jsonl
+      --weights-file /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/artifacts/weights.json
+      --output-file /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/artifacts/test_evaluation.json
+
+  e2e-stage6:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage6
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - E2E_BIAS_THRESHOLD=${E2E_BIAS_THRESHOLD:-0.3}
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    depends_on:
+      - e2e-stage5
+    command: >
+      python3 -m llm_eval stage6-test-bias
+      --test-evaluation /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/artifacts/test_evaluation.json
+      --bias-threshold ${E2E_BIAS_THRESHOLD:-0.3}
+
+  e2e-stage7:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage7
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data:ro
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    depends_on:
+      - e2e-stage6
+    command: >
+      python3 -m llm_eval stage7-full
+      --mtbench-file /app/data/mt_bench/human_judgments.jsonl
+      --judges-config ${E2E_JUDGES_CONFIG:-configs/judges.yaml}
+      --dimensions-config ${E2E_DIMENSIONS_CONFIG:-configs/dimensions_v2_enhanced.yaml}
+      --weights-file /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/artifacts/weights.json
+      --output-dir /app/${E2E_OUTPUT_DIR:-runs/e2e_real}
+      ${E2E_MTBENCH_SAMPLE_SIZE:+--sample-size ${E2E_MTBENCH_SAMPLE_SIZE}}
+      ${E2E_MTBENCH_BALANCED:+--balanced}
+
+  e2e-stage8:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: llm-eval-e2e-stage8
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - E2E_REPORT_MAX_ROWS=${E2E_REPORT_MAX_ROWS:-200}
+    volumes:
+      - ./runs:/app/runs
+      - ./configs:/app/configs:ro
+    networks:
+      - llm-eval-network
+    profiles:
+      - e2e
+    depends_on:
+      - e2e-stage7
+    command: >
+      python3 -m llm_eval stage8-report
+      --run-dir /app/${E2E_OUTPUT_DIR:-runs/e2e_real}
+      --calibration-dir /app/runs/calibration
+      --output-dir /app/${E2E_OUTPUT_DIR:-runs/e2e_real}/report
+      --max-rows ${E2E_REPORT_MAX_ROWS:-200}
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dashboard
+    container_name: llm-eval-dashboard
+    volumes:
+      - ./runs:/app/runs:ro
+    networks:
+      - llm-eval-network
+    ports:
+      - "${DASHBOARD_PORT:-8080}:80"
+    profiles:
+      - dashboard
+      - e2e
+      - calibration
+    restart: unless-stopped
+
+networks:
+  llm-eval-network:
+    driver: bridge

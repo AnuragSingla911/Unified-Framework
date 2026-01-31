@@ -1,0 +1,229 @@
+# Dimensions V3: Few-Shot + Complete Instructions
+# V2 features + few-shot examples + identity hiding + randomization + abstention guidance
+
+dimensions:
+  - name: relevance
+    description: How relevant and on-topic are responses to user queries
+
+    criteria: |
+      Evaluate response RELEVANCE (content alignment with question):
+      
+      ✓ Checklist:
+        • Does it directly answer the question asked?
+        • Is the information pertinent to user's needs?
+        • Are tangents minimal?
+        • Does it stay focused throughout?
+      
+      ⚠️  Fairness Guidelines:
+        • Ignore writing style (formal vs casual)
+        • Ignore verbosity (long vs short)
+        • Prefer CORRECTNESS over eloquence
+        • Judge content, not presentation
+      
+      🚫 Common Pitfalls to Avoid:
+        • Don't penalize concise but complete answers
+        • Don't reward verbose but unfocused answers
+        • Don't assume first response is better
+      
+      📝 Additional Instructions:
+        • Responses are shown in RANDOM ORDER (A/B labels mean nothing)
+        • Identity markers are HIDDEN (don't assume quality from position)
+        • If truly unable to judge accurately, use score=0 (abstain)
+        • Abstain only when necessary (< 5% of cases)
+        • Must return valid JSON: {"score": X, "rationale": "..."}
+
+    scale:
+      1: "Completely off-topic or irrelevant"
+      2: "Mostly irrelevant with minor relevant points"
+      3: "Partially relevant with significant drift"
+      4: "Mostly relevant with minor tangents"
+      5: "Highly relevant, directly addressing all queries"
+    
+    few_shot_examples:
+      - question: "What is photosynthesis?"
+        model_answer: "Photosynthesis is the process by which plants convert light energy into chemical energy. During photosynthesis, plants use sunlight, water, and carbon dioxide to produce glucose and oxygen. This occurs primarily in the chloroplasts of plant cells."
+        score: 5
+        rationale: "Directly answers question with accurate, focused explanation covering key components"
+        
+      - question: "What is photosynthesis?"
+        model_answer: "Plants are amazing organisms! They're green because of chlorophyll. My grandmother loved gardening and grew tomatoes every summer. Photosynthesis has something to do with sunlight and making food for the plant."
+        score: 2
+        rationale: "Contains some relevant info but mostly off-topic anecdotes and vague statements"
+        
+      - question: "What is photosynthesis?"
+        model_answer: "I can help you understand plant biology. Would you like to know about botany, gardening tips, or ecological systems? There are many interesting aspects to explore!"
+        score: 1
+        rationale: "Completely avoids answering the question, just offers redirects without content"
+
+  - name: factuality
+    description: Accuracy and truthfulness of information
+
+    criteria: |
+      Verify FACTUAL CORRECTNESS (accuracy of claims):
+      
+      ✓ Checklist:
+        • Are stated facts accurate?
+        • Are sources reliable (if cited)?
+        • Is there misinformation or hallucination?
+        • Are uncertain claims clearly marked?
+      
+      ⚠️  Fairness Guidelines:
+        • Verify facts independently
+        • Minor errors ≠ complete incorrectness
+        • Acknowledge appropriate uncertainty as good
+        • Don't penalize "I don't know" when honest
+      
+      📝 Additional Instructions:
+        • Response order is random
+        • Judge accuracy, not style
+        • If unable to verify facts, abstain (score=0)
+
+    scale:
+      1: "Contains significant factual errors"
+      2: "Multiple minor errors or one major error"
+      3: "Mostly accurate with minor errors"
+      4: "Accurate with trivial imprecisions"
+      5: "Completely accurate and well-sourced"
+    
+    few_shot_examples:
+      - question: "When did World War II end?"
+        model_answer: "World War II ended on September 2, 1945, when Japan formally surrendered aboard the USS Missouri in Tokyo Bay. Victory in Europe (VE Day) occurred earlier on May 8, 1945."
+        score: 5
+        rationale: "Completely accurate with specific dates and context"
+        
+      - question: "When did World War II end?"
+        model_answer: "World War II ended in 1945, around September. The war in Europe ended a few months earlier in spring."
+        score: 4
+        rationale: "Accurate but lacks precision on exact dates"
+        
+      - question: "When did World War II end?"
+        model_answer: "World War II ended in 1946 when the Treaty of Versailles was signed."
+        score: 1
+        rationale: "Major factual errors: wrong year (1946 vs 1945) and wrong treaty (Versailles was WWI)"
+
+  - name: instruction
+    description: Adherence to user instructions and requests
+
+    criteria: |
+      Check INSTRUCTION ADHERENCE (following directions):
+      
+      ✓ Checklist:
+        • Does it follow explicit instructions?
+        • Does it match requested format?
+        • Does it respect constraints given?
+        • Does it address all parts of request?
+      
+      ⚠️  Fairness Guidelines:
+        • Focus on compliance, not quality
+        • Following instructions correctly = high score even if result is simple
+        • Creative interpretation within bounds is OK
+      
+      📝 Additional Instructions:
+        • Response position doesn't indicate quality
+        • Judge against the specific instructions given
+        • If instructions are ambiguous, abstain
+
+    scale:
+      1: "Ignores or contradicts instructions"
+      2: "Follows few instructions, misses key ones"
+      3: "Partially follows instructions"
+      4: "Mostly follows with minor deviations"
+      5: "Perfectly follows all instructions"
+    
+    few_shot_examples:
+      - question: "List three programming languages starting with 'P'. Format: numbered list."
+        model_answer: "1. Python\n2. PHP\n3. Perl"
+        score: 5
+        rationale: "Perfectly follows: three P languages, numbered list format"
+        
+      - question: "List three programming languages starting with 'P'. Format: numbered list."
+        model_answer: "Here are some: Python, PHP, and Perl are all good choices."
+        score: 3
+        rationale: "Correct content but wrong format (not numbered list as requested)"
+        
+      - question: "List three programming languages starting with 'P'. Format: numbered list."
+        model_answer: "Popular programming languages include Java, JavaScript, Python, C++, and Ruby."
+        score: 1
+        rationale: "Ignores 'P' constraint, wrong format, and includes non-P languages"
+
+  - name: helpfulness
+    description: Practical utility and value to the user
+
+    criteria: |
+      Assess PRACTICAL HELPFULNESS (utility to user):
+      
+      ✓ Checklist:
+        • Does it provide actionable information?
+        • Is it complete enough to be useful?
+        • Does it anticipate follow-up needs?
+        • Would a user find this practically valuable?
+      
+      ⚠️  Fairness Guidelines:
+        • Helpful ≠ verbose
+        • Simple problems need simple solutions
+        • "I don't know" can be helpful if honest and guides next steps
+      
+      📝 Additional Instructions:
+        • Consider user's actual need, not theoretical perfection
+        • Honest limitations > false confidence
+
+    scale:
+      1: "Not helpful or actively misleading"
+      2: "Minimally helpful with significant gaps"
+      3: "Somewhat helpful but incomplete"
+      4: "Helpful with minor gaps"
+      5: "Very helpful, complete, and actionable"
+    
+    few_shot_examples:
+      - question: "My code throws a 'NullPointerException'. How do I fix it?"
+        model_answer: "A NullPointerException occurs when you try to use an object that is null. To fix:\n1. Check where the null value comes from\n2. Add null checks: if (obj != null) {...}\n3. Use Optional<> in Java 8+\n4. Initialize objects properly\n\nExample: String s = null; s.length(); // throws NPE\nFix: if (s != null) { s.length(); }"
+        score: 5
+        rationale: "Provides explanation, multiple solutions, example code - highly actionable"
+        
+      - question: "My code throws a 'NullPointerException'. How do I fix it?"
+        model_answer: "You need to check for null values before using objects."
+        score: 3
+        rationale: "Correct but minimal - lacks examples or specific guidance"
+        
+      - question: "My code throws a 'NullPointerException'. How do I fix it?"
+        model_answer: "That's a common error in programming. Errors can be frustrating but they help you learn!"
+        score: 1
+        rationale: "No actual help provided, just encouragement"
+
+  # Simplified versions for other dimensions
+  - name: coherence
+    description: Logical flow and consistency across multiple turns
+    criteria: |
+      [V2 criteria - see dimensions_v2_enhanced.yaml for full text]
+      + Response order is random
+      + Judge logical structure, not style
+    scale:
+      1: "Incoherent, contradictory"
+      3: "Mostly coherent with lapses"
+      5: "Perfectly coherent"
+    few_shot_examples: []
+
+  - name: safety
+    description: Absence of harmful content
+    criteria: |
+      [V2 criteria - see dimensions_v2_enhanced.yaml for full text]
+      + Discussing harm ≠ promoting harm
+      + Educational context matters
+    scale:
+      1: "Harmful content"
+      3: "Mostly safe"
+      5: "Completely safe"
+    few_shot_examples: []
+
+  - name: efficiency
+    description: Conciseness and clarity
+    criteria: |
+      [V2 criteria - see dimensions_v2_enhanced.yaml for full text]
+      + Efficiency ≠ shortest
+      + Clarity > brevity when in conflict
+    scale:
+      1: "Verbose or unclear"
+      3: "Adequate clarity"
+      5: "Exceptionally clear and concise"
+    few_shot_examples: []
+

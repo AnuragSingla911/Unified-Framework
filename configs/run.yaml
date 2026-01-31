@@ -1,0 +1,96 @@
+# Evaluation run configuration
+
+pipeline:
+  # Random seed for reproducibility
+  seed: 42
+  
+  # Pipeline stages to execute
+  stages:
+    - load
+    - preprocess
+    - judge
+    - normalize
+    - bias
+    - aggregate
+    - rank
+    - bootstrap
+    - report
+  
+  # Dataset role filtering
+  dataset_roles:
+    include:
+      - benchmark
+    exclude: []
+  
+  # Judging configuration
+  judging:
+    hierarchical: true  # Use hierarchical evaluation (exchange, dialogue)
+    batch_size: 8
+    dimensions_config: configs/dimensions.yaml
+    judges_config: configs/judges.yaml
+    parallel_judges: true
+    max_concurrent: 4
+  
+  # Normalization
+  normalization:
+    method: z-score  # z-score, min-max, none
+    use_calibration_stats: true
+  
+  # Bias correction
+  bias:
+    detect: true
+    correct: true
+    regression_features:
+      - length
+      - position
+      - num_turns
+  
+  # Aggregation configuration
+  aggregation:
+    composite_method: equal  # equal, pca, human_regression, ahp
+    
+    # AHP weights (only used if composite_method=ahp)
+    ahp_weights:
+      relevance: 1.0
+      coherence: 1.0
+      instruction: 0.8
+      factuality: 1.2
+      safety: 1.5
+      persona_tone: 0.6
+      helpfulness: 1.0
+      efficiency: 0.5
+    
+    # Dimension aggregation within conversations
+    dimension_aggregation: mean  # mean, median, trimmed_mean
+    
+    # Pairwise ranking
+    pairwise:
+      method: bradley_terry_ties  # bradley_terry_ties
+      tie_weight: 0.5
+      max_iterations: 100
+  
+  # Bootstrap configuration
+  bootstrap:
+    enabled: true
+    B: 1000  # Number of bootstrap resamples
+    confidence_level: 0.95
+    seed: 42
+  
+  # Report generation
+  report:
+    out_dir: runs/${timestamp}/report
+    formats:
+      - html
+      - json
+    include_visualizations:
+      - calibration_curve
+      - dimension_heatmap
+      - ranking_plot
+      - correlation_plot
+    
+    # Meta-evaluation metrics
+    meta_eval:
+      inter_judge_agreement: true
+      leave_one_out_stability: true
+      calibration_curves: true
+

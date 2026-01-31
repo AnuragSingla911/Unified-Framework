@@ -1,0 +1,29 @@
+# Production calibration configuration (uses real API judges)
+
+calibration:
+  # Random seed for reproducibility
+  seed: 42
+
+  # Use full dataset (no sampling)
+  # sample_size: null  # Commented out - use full JudgeBench
+
+  # Real judges configuration
+  judges_config: configs/judges.yaml
+
+  # Dimensions to calibrate
+  dimensions_config: configs/dimensions.yaml
+
+  # Calibration thresholds
+  accuracy_threshold: 0.6  # 60% minimum accuracy
+  max_abstention_rate: 0.2  # 20% maximum abstention
+
+  # Bias detection
+  bias_detection:
+    position_bias: true
+    length_bias: true
+    self_preference: true
+
+  # Output
+  output_dir: runs/calibration_${timestamp}/
+  save_profiles: true
+

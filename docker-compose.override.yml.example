@@ -1,0 +1,34 @@
+# Example docker-compose override file
+# Copy to docker-compose.override.yml and customize
+# docker-compose automatically loads docker-compose.override.yml
+
+version: '3.8'
+
+services:
+  # Override llm-eval service with custom settings
+  llm-eval:
+    environment:
+      - LOG_LEVEL=DEBUG
+      - CUSTOM_VAR=value
+    volumes:
+      # Add custom volume mounts
+      - ./custom_data:/app/custom_data
+
+  # Override evaluation service
+  evaluation:
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 16G
+
+  # Add custom service
+  custom-analyzer:
+    build:
+      context: ./custom
+      dockerfile: Dockerfile
+    volumes:
+      - ./runs:/app/runs:ro
+    networks:
+      - llm-eval-network
+

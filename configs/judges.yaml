@@ -1,0 +1,43 @@
+# Judge configurations
+
+judges:
+  # OpenAI judges
+  # - judge_id: gemini-1.5-flash
+  #   type: google
+  #   model: gemini-1.5-flash
+  #   temperature: 0.0
+  #   max_retries: 3
+  #   max_tokens: 500
+  - judge_id: claude-3.5-haiku
+    type: anthropic
+    model: claude-3-5-haiku-20241022
+    temperature: 0.0
+    max_retries: 3
+  - judge_id: gpt-4o-mini
+    type: openai
+    model: gpt-4o-mini
+    temperature: 0.0
+    max_retries: 3
+
+  # - judge_id: gpt-4o
+  #   type: openai
+  #   model: gpt-4o
+  #   temperature: 0.0
+  #   max_retries: 3
+
+  # # Anthropic judges
+  # - judge_id: claude-3.5-sonnet
+  #   type: anthropic
+  #   model: claude-3-5-sonnet-20241022
+  #   temperature: 0.0
+  #   max_retries: 3
+
+
+
+# Open source judges (placeholder - requires local deployment)
+# - judge_id: llama-3-8b-instruct
+#   type: local
+#   model: meta-llama/Meta-Llama-3-8B-Instruct
+#   temperature: 0.0
+#   max_retries: 3
+
